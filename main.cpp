@@ -1,11 +1,4 @@
-//Đây là đúng nếu bạn muốn PUMP không được Web tắt khi FIRE.
-//Tầng 2 → Firebase /sensor2, /fire2, /history2, /control2
-//chỉ sửa file main
-//      client.publish("home/sensor2", msg);
-//  if (strcmp(topic, "home/control2/pump") == 0) {
-//if (strcmp(topic, "home/control2/buz") == 0) {
-//client.subscribe("home/control2/pump");
-//client.subscribe("home/control2/buz");
+
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
@@ -818,24 +811,3 @@ void setup() {
 void loop() {
 
 }
-/*
-Lưu ý: sensorQueue hiện tại được tạo chủ yếu để TaskDisplay đọc dữ liệu. Sau khi bỏ OLED, TaskSensor vẫn đang:
-
-xQueueOverwrite(sensorQueue, &p);
-
-nhưng không còn task nào đọc queue nữa. Vì vậy nếu muốn bỏ OLED cho gọn, bạn có thể xóa luôn:
-
-QueueHandle_t sensorQueue;
-
-xóa:
-
-xQueueOverwrite(sensorQueue, &p);
-
-và xóa trong setup():
-
-sensorQueue = xQueueCreate(1, sizeof(SensorPacket));
-
-Như vậy hệ thống của bạn sẽ không còn Queue, nhưng dataMutex vẫn cần vì TaskMQTT lấy dữ liệu từ latestData.
-
-Nếu mục tiêu của bạn là vẫn giữ đúng kiến trúc FreeRTOS Queue như trước nhưng chỉ tháo OLED, thì không xóa sensorQueue.
-*/
